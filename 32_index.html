@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: lightblue; color: darkblue; font-family: Arial, sans-serif;">
+   
+   <div id="languages">
+    <h1>Programming Languages</h1>
+    <h1>JavaScript</h1>
+    <h1>Python</h1>     
+    <h1>Java</h1>
+    <h1>C++</h1>
+    
+   </div>
+</body>
+<script>
+    const lang =  document.querySelector('#languages');
+    console.log(lang.children[0].innerHTML); // Outputs: Programming Languages
+    for (let i = 0; i < lang.children.length; i++) {
+        console.log(lang.children[i].innerHTML);
+    }
+    
+</script>
+</html>

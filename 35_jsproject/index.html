@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project of color changer</title>
+   <style>
+    body {
+        background-color: #f0f0f0;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+    .container {
+        margin-top: 20px;
+    }
+    .color-span {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 5px;
+        border: black 1px solid;
+        vertical-align: middle;
+    }
+    #red {
+        background-color: red;
+    }
+    #green {
+        background-color: green;
+    }
+    #blue {
+        background-color: blue;
+    }
+    #yellow {
+        background-color: yellow;
+    }
+    .color-span:hover {
+        opacity: 0.8;
+    }
+</style>
+
+</head>
+<body>
+    <h1>click below to any color</h1>
+    <h1> for changing the background</h1>
+    <div class="container">
+        <span id="red" class="color-span" ></span>
+        <span id="green" class="color-span" ></span>
+        <span id="blue" class="color-span" ></span>
+        <span id="yellow" class="color-span" ></span>
+    </div>  
+    <script>
+    const body = document.querySelector('body');
+    document.querySelectorAll('.color-span').forEach(span => {
+        span.addEventListener('click', (e) => {
+            if (e.target.id) {
+                console.log(e.target);
+                body.style.backgroundColor = e.target.id; 
+                
+                
+            }   
+        });
+    });
+    </script>
+</body>
+</html>
+  const form = document.querySelector('form')
+    
+    form.addEventListener('submit',function(e){
+        e.preventDefault();
+        const height =parseInt(document.querySelector('#height').value);
+        const weight =parseInt(document.querySelector('#weight').value);
+        const result =document.querySelector('#result');
+
+        if(height==='' || height<0 || isNaN(height)) {
+            result.innerHTML=`Please give valide height ${height}` ;
+        }
+        else if(weight==='' || weight<0 || isNaN(weight)){
+             result.innerHTML=`Please give valide height ${weight}` ;
+            
+        }
+        else {
+            result.innerHTML=`<span>${(weight / ( (height*height)/10000)).toFixed(2)}</span>` ;
+        }
+
+    })

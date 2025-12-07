@@ -1,0 +1,193 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      background: #f6f8fa;
+      min-height: 100vh;
+      font-family: Verdana,sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wrapper {
+      background: #fff;
+      max-width: 340px;
+      padding: 32px 28px;
+      border-radius: 10px;
+      box-shadow: 0 2px 16px rgba(28,32,40,0.16);
+      text-align: center;
+    }
+    h1 {
+      color: #234080;
+      margin-bottom: 18px;
+      font-size: 1.8em;
+    }
+    form {
+      margin-bottom: 18px;
+    }
+    #guessField {
+      width: 80px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid #bed3f5;
+      font-size: 1em;
+      margin-right: 8px;
+    }
+    #subt {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 4px;
+      background: #234080;
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #subt:active {
+      background: #1c294d;
+    }
+    .resultParas {
+      margin: 18px 0 0;
+      min-height: 40px;
+    }
+    .guesses {
+      background: #eeeffa;
+      border-radius: 4px;
+      margin: 8px 0 0 0;
+      padding: 4px 0;
+      color: #0c1a36;
+      font-weight: 500;
+      font-size: 1.07em;
+    }
+    .lastResult {
+      color: #1e49b2;
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+    .lowOrHi h2 {
+      color: #c82338;
+      font-size: 1.2em;
+      margin-bottom: 0;
+      margin-top: 18px;
+    }
+    .button h2 {
+      color: #215e43;
+      font-size: 1.09em;
+      margin: 20px 0 4px 0;
+      padding: 8px 0;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #e7fbe8;
+      border: 1px solid #b1f4c6;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .button h2:hover {
+      background: #c1f2d5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Guess the Number!</h1>
+    <form autocomplete="off">
+      <input type="number" id="guessField" min="1" max="100" placeholder="1-100">
+      <input type="submit" value="Guess" id="subt">
+    </form>
+    
+    <div class="resultParas">
+      <div class="guesses">Your guesses: </div>
+      <div class="lastResult">Guesses left: 10</div>
+    </div>
+    <div class="lowOrHi"></div>
+  </div>
+  <script>
+     // Random number to guess between 1 and 100
+    let randomNumber = parseInt(Math.random() * 100 + 1);
+
+    // Button for submitting guess
+    const submit = document.querySelector('#subt');
+
+    // User's number input field
+    const userInput = document.querySelector('#guessField');
+
+    // Element showing previous guesses
+    const guessSlot = document.querySelector('.guesses');
+
+    // Element showing how many guesses are left
+    const remaining = document.querySelector('.lastResult');
+
+    // Element showing high/low/correct messages
+    const lowOrHi = document.querySelector('.lowOrHi');
+
+    // Container to append new game button when game ends
+    const startOver = document.querySelector('.resultParas');
+
+    // Paragraph element created to show 'Start new Game' button dynamically
+    const p = document.createElement('p');
+
+    // Array to store previous guesses
+    let prevGuess = [];
+
+    // Counter for number of guesses made (start with 1)
+    let numGuess = 1;
+
+    // Game state boolean, true while playing
+    let playGame = true;
+    if(playGame){
+        submit.addEventListener('click',function(e){
+            e.preventDefault();
+            const guess = parseInt(userInput.value);
+            validateGuess(guess);
+        })
+    }
+
+    function validateGuess(guess){
+        if (isNaN(guess)) {
+            alert("enter a valid number");
+            
+        }
+         else if (guess < 1) {
+        alert('Please enter a number more than 0');
+         } 
+         else if (guess > 100) {
+         alert('Please enter a number less than or equal to 100');
+        }
+        else {
+            prevGuess= push(guess);
+              // If 10th guess, show guess, message and end game
+        if (numGuess === 10) {
+          clearMess(guess);
+          displayMessage(`Game Over. The number was ${randomNumber}.`);
+          endGame();
+        } else {
+          // Otherwise show guess and check if it’s correct or not
+          clearMess(guess);
+          checkGuess(guess);
+        }
+
+
+        }
+    }
+     function checkGuess(guess){
+        if(guess === randomNumber){
+            clearMess("you will the game");
+            endGame();
+        } else if(guess>randomNumber){
+            clearMess("number is too high")
+        }else if(guess>randomNumber){
+            clearMess("number is too low")
+        }}
+     function clearMess(){
+        userInput.value ='';
+        guessSlot.innerHTML=
+     }
+
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+</head>
+<body>
+  <h1>Color Changer - Jadoo</h1>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+
+  <script>
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    let intervalId = null;
+
+    document.querySelector("#start").addEventListener('click', function () {
+      if (intervalId !== null) return; // Already running, do nothing
+      console.log(intervalId);
+
+      intervalId = setInterval(function () {
+        document.body.style.backgroundColor = getRandomColor();
+      }, 1000);
+    });
+
+    document.querySelector("#stop").addEventListener('click', function () {
+      clearInterval(intervalId);
+      intervalId = null; // Reset so it can be started again
+    console.log(intervalId);
+      document.body.style.backgroundColor = 'white';
+    });
+  </script>
+</body>
+</html>

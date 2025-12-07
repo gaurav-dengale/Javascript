@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Local Time - Dark Theme</title>
+    <style>
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 340px;
+            margin: 90px auto;
+            background: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 4px 24px rgba(255, 255, 255, 0.1);
+            padding: 40px 25px 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4a90e2;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .local-time {
+            font-size: 2.7rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .desc {
+            color: #bbbbbb;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Local Time</h1>
+        <div class="local-time">--:--:--</div>
+        <div class="desc">Your current local time will appear here.</div>
+    </div>
+    <script>
+     const clock = document.querySelector('.local-time');
+     setInterval(function(){
+        const date = new Date();
+         clock.innerHTML= date.toLocaleTimeString();
+     },1000)
+
+    </script>
+</body>
+
+</html>

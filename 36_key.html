@@ -1,0 +1,37 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Document</title> <style> body{ /* Selects the <body> element for styling */
+            /* These four properties work together to center content vertically and horizontally */
+            display: flex; /* Makes the body a flex container, enabling flexible box layout */
+            align-items: center; /* Vertically aligns the content to the center */
+            justify-content: center; /* Horizontally aligns the content to the center */
+            margin: 0; /* Removes the default margin from the body */
+            height: 100vh; /* Sets the height of the body to 100% of the viewport height */
+        }
+        table, th, td { /* Selects all table, table header, and table data elements */
+            border: 1px solid rgb(255, 255, 255); /* Adds a 1-pixel solid white border */
+            border-collapse: collapse; /* Collapses the borders of table cells into a single border */
+            padding: 8px; /* Adds 8 pixels of space inside each cell */
+            font-size: 20px; /* Sets the font size of the text to 20 pixels */
+        }
+</style> </head> <body style="background-color: black; color: aliceblue;">
+    <div id="insert">
+        <table border="1">
+        </table>
+    </div>
+    
+</body> <script> // Starts a block of JavaScript code
+    // Gets the HTML element with the id 'insert' and stores it in a constant variable.
+    const insert = document.getElementById('insert') ;
+
+    // Attaches an event listener to the entire window that waits for a 'keydown' event (any key press).
+    window.addEventListener('keydown',function(e){ // 'e' is the event object, containing data about the key press.
+        // Replaces the HTML inside the 'insert' div with a new HTML string.
+        // The backticks (`) create a template literal for easy multi-line strings and variable insertion.
+        insert.innerHTML=`
+            <table > <tr> <th>key</th> <th>keycode</th> <th>code</th> </tr>
+                <tr> <td>${e.key === " " ? 'space' : e.key} </td>
+                    <td>${e.keyCode}</td>
+                    <td>${e.code}</td>
+                </tr>
+            </table>` // Ends the template literal string.
+    }) // Ends the event listener function.
+</script> </html> ```

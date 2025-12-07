@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number Game</title>
+  <style>
+    /* Body styles: center the game container */
+    body {
+      background: #f6f8fa;
+      min-height: 100vh;
+      font-family: Verdana,sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Main game container styling */
+    .wrapper {
+      background: #fff;
+      max-width: 340px;
+      padding: 32px 28px;
+      border-radius: 10px;
+      box-shadow: 0 2px 16px rgba(28,32,40,0.16);
+      text-align: center;
+    }
+    /* Title styling */
+    h1 {
+      color: #234080;
+      margin-bottom: 18px;
+      font-size: 1.8em;
+    }
+    /* Form below h1 with spacing */
+    form {
+      margin-bottom: 18px;
+    }
+    /* Number input field styling */
+    #guessField {
+      width: 80px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid #bed3f5;
+      font-size: 1em;
+      margin-right: 8px;
+    }
+    /* Guess button styling */
+    #subt {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 4px;
+      background: #234080;
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    /* Button active state style */
+    #subt:active {
+      background: #1c294d;
+    }
+    /* Container holding guesses and remaining guesses info */
+    .resultParas {
+      margin: 18px 0 0;
+      min-height: 40px;
+    }
+    /* Display for previous guesses */
+    .guesses {
+      background: #eeeffa;
+      border-radius: 4px;
+      margin: 8px 0 0 0;
+      padding: 4px 0;
+      color: #0c1a36;
+      font-weight: 500;
+      font-size: 1.07em;
+    }
+    /* Display for guesses left */
+    .lastResult {
+      color: #1e49b2;
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+    /* Container for the message about guess correctness */
+    .lowOrHi h2 {
+      color: #c82338;
+      font-size: 1.2em;
+      margin-bottom: 0;
+      margin-top: 18px;
+    }
+    /* Styling for the new game button added dynamically */
+    .button h2 {
+      color: #215e43;
+      font-size: 1.09em;
+      margin: 20px 0 4px 0;
+      padding: 8px 0;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #e7fbe8;
+      border: 1px solid #b1f4c6;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    /* Hover effect on new game button */
+    .button h2:hover {
+      background: #c1f2d5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Main game heading -->
+    <h1>Guess the Number!</h1>
+
+    <!-- Form for input and submit button -->
+    <form autocomplete="off">
+      <!-- Number input for player guess -->
+      <input type="number" id="guessField" min="1" max="100" placeholder="1-100">
+      <!-- Submit button -->
+      <input type="submit" value="Guess" id="subt">
+    </form>
+    
+    <!-- Container that holds guesses list and guesses left -->
+    <div class="resultParas">
+      <!-- Shows all previous guesses -->
+      <div class="guesses">Your guesses: </div>
+      <!-- Shows how many guesses remain -->
+      <div class="lastResult">Guesses left: 10</div>
+    </div>
+
+    <!-- Container to show message whether guess is too high, low or correct -->
+    <div class="lowOrHi"></div>
+  </div>
+
+  <script>
+    // Random number to guess between 1 and 100
+    let randomNumber = parseInt(Math.random() * 100 + 1);
+
+    // Button for submitting guess
+    const submit = document.querySelector('#subt');
+
+    // User's number input field
+    const userInput = document.querySelector('#guessField');
+
+    // Element showing previous guesses
+    const guessSlot = document.querySelector('.guesses');
+
+    // Element showing how many guesses are left
+    const remaining = document.querySelector('.lastResult');
+
+    // Element showing high/low/correct messages
+    const lowOrHi = document.querySelector('.lowOrHi');
+
+    // Container to append new game button when game ends
+    const startOver = document.querySelector('.resultParas');
+
+    // Paragraph element created to show 'Start new Game' button dynamically
+    const p = document.createElement('p');
+
+    // Array to store previous guesses
+    let prevGuess = [];
+
+    // Counter for number of guesses made (start with 1)
+    let numGuess = 1;
+
+    // Game state boolean, true while playing
+    let playGame = true;
+
+    // Add event listener for guess submission while game is active
+    if (playGame) {
+      submit.addEventListener('click', function (e) {
+        e.preventDefault(); // prevent form default submission
+        const guess = parseInt(userInput.value); // parse user input as number
+        validateGuess(guess); // check validity and process
+      });
+    }
+
+    // Function: Check if guess is valid; between 1 and 100; not NaN
+    function validateGuess(guess) {
+      if (isNaN(guess)) {
+        alert('Please enter a valid number');
+      } else if (guess < 1) {
+        alert('Please enter a number more than 0');
+      } else if (guess > 100) {
+        alert('Please enter a number less than or equal to 100');
+      } else {
+        // Add guess to previous guesses array
+        prevGuess.push(guess);
+        // If 10th guess, show guess, message and end game
+        if (numGuess === 10) {
+          displayGuess(guess);
+          displayMessage(`Game Over. The number was ${randomNumber}.`);
+          endGame();
+        } else {
+          // Otherwise show guess and check if it’s correct or not
+          displayGuess(guess);
+          checkGuess(guess);
+        }
+      }
+    }
+
+    // Function: Compare guess with random number and show result message
+    function checkGuess(guess) {
+      if (guess === randomNumber) {
+        displayMessage(`🎉 You guessed it right!`);
+        endGame();
+      } else if (guess < randomNumber) {
+        displayMessage(`Number is TOO low`);
+      } else if (guess > randomNumber) {
+        displayMessage(`Number is TOO high`);
+      }
+    }
+
+    // Function: Display previous guesses and update remaining guesses count
+    function displayGuess(guess) {
+      userInput.value = ''; // clear input field
+      guessSlot.innerHTML = 'Your guesses: ' + prevGuess.join(', '); // list guesses
+      numGuess++; // increment guess counter
+      // Update the "Guesses left" display
+      remaining.innerHTML = `Guesses left: ${11 - numGuess}`;
+    }
+
+    // Function: Show a message below guesses (too high/low or game result)
+    function displayMessage(message) {
+      lowOrHi.innerHTML = `<h2>${message}</h2>`;
+    }
+
+    // Function: End the game - disables input and shows new game button
+    function endGame() {
+      userInput.value = ''; // clear input field
+      userInput.setAttribute('disabled', ''); // disable input field
+      p.classList.add('button'); // add styling class for new game button area
+      p.innerHTML = `<h2 id="newGame" tabindex="0">Start new Game</h2>`; // new game clickable button
+      startOver.appendChild(p); // add new game button to DOM
+      playGame = false; // set game state to inactive
+      newGame(); // set up new game button event listener
+    }
+
+    // Function: Resets the game when the new game button is clicked
+    function newGame() {
+      const newGameButton = document.querySelector('#newGame'); // select new game button
+      newGameButton.addEventListener('click', function () {
+        randomNumber = parseInt(Math.random() * 100 + 1); // reset random number
+        prevGuess = [];  // clear previous guesses array
+        numGuess = 1;    // reset guess counter
+        guessSlot.innerHTML = 'Your guesses: '; // clear displayed guesses
+        remaining.innerHTML = `Guesses left: 10`; // reset guess counter display
+        userInput.removeAttribute('disabled'); // enable input field
+        lowOrHi.innerHTML = ''; // clear messages
+        startOver.removeChild(p); // remove new game button
+        playGame = true; // set game state active
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bind</title>
+</head>
+<body>
+    <button id="myButton" type="button">Click Me</button>
+    <script>
+        class React {
+            constructor() {
+                this.library = "React";
+            
+                this.server = "https://localhost:300";
+                document.getElementById("myButton").addEventListener("click", this.getName.bind(this));
+            }
+            getName() {
+                console.log("button clicked ");
+                console.log(this.server);
+            }
+        }
+
+        // You need to create an instance for the constructor to run.
+        // If you don't want to use `new React()`, you can define a function instead:
+        // function getName() {
+        //     console.log("button clicked ");
+        //     console.log("https://localhost:300");
+        // }
+        // document.getElementById("myButton").addEventListener("click", getName);
+
+        // Or use an arrow function directly:
+        // document.getElementById("myButton").addEventListener("click", () => {
+        //     console.log("button clicked ");
+        //     console.log("https://localhost:300");
+        // });
+        new React();
+        </script>
+    
+</body>
+</html>

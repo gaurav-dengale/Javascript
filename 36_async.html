@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Doop Doop </h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+let clear = null;
+   document.querySelector('#start').addEventListener('click',function(){
+       if (clear === null) {clear =  setInterval(()=>{
+        console.log("Gaurav",Date.now(),clear);
+    },1000)
+    }})
+   document.querySelector('#stop').addEventListener('click', function() {
+    // Only do something if an interval is actually running
+    if (clear !== null) {
+        clearInterval(clear);
+        clear = null; // Reset the variable
+        console.log('stopped');
+    }
+})
+</script>
+</html>
+<!-- // in clear a random value is given by a browser  -->

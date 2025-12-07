@@ -1,0 +1,1 @@
+console.log(()=> `promise_p.js`);

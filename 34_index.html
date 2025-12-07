@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black; color: white; font-family: Arial, sans-serif;">
+
+    <ul>
+        <li>Item 1</li>
+     
+    </ul>
+</body>
+<script>
+    function addListItem(text) {
+        
+    const li = document.createElement('li');
+    // createElement will create a empty li element here
+    li.appendChild(document.createTextNode(text));
+    document.querySelector("ul").appendChild(li);
+    }
+    addListItem("Item 2");
+    addListItem("Item 3");
+    addListItem("Item 4");
+
+    // //replace
+    // const seclang = document.querySelector("li:nth-child(2)")
+    // const newLi = document.createElement("li");
+    // newLi.textContent = "Item 2 (replaced)";
+    // seclang.replaceWith(newLi);
+
+
+    function replaceListItem(index, text) {
+        const li = document.querySelector(`li:nth-child(${index})`);
+        if (li) {
+            const newLi = document.createElement("li");
+            newLi.textContent = text;
+            li.replaceWith(newLi);
+        }
+    }
+    replaceListItem(02, "Item 2 (replaced)");
+
+
+    // //remove
+    // function removeListItem(...indexes) {
+    //     indexes.forEach
+    //     const li = document.querySelector(`li:nth-child(${index})`);
+    //     if (li) {
+    //         li.remove();
+    //     }
+    // }
+    // removeListItem(1);
+    const select = document.querySelector("li:nth-child(2)");
+    select.remove();
+
+
+</script>
+</html>
